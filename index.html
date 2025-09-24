@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forex Affiliate - Register</title>
+  <link rel="icon" href="https://img.icons8.com/color/96/forex.png" type="image/png"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #111;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 10px green;
+    }
+
+    h2 {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .referrer {
+      color: #ccc;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #222;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid red;
+    }
+
+    .checkbox {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .checkbox input {
+      margin-right: 8px;
+    }
+
+    .checkbox label {
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: green;
+      color: #fff;
+      padding: 12px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: red;
+    }
+
+    .login-btn {
+      margin-top: 10px;
+      background-color: #fff;
+      color: green;
+      border: 2px solid red;
+    }
+
+    .login-btn:hover {
+      background-color: #eee;
+    }
+
+    @media (max-height: 600px) {
+      body {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="registerForm">
+      <h2>Forex Affiliate</h2>
+
+      <div class="referrer" id="referrerInfo" style="display: none;">
+        Sponsored by: <span id="referrerName"></span>
+      </div>
+      <input type="hidden" id="referrer" name="referrer" />
+
+      <label for="username">Username</label>
+      <input type="text" id="username" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="country">Select Country</label>
+      <select id="country" required></select>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" required>
+
+      <div class="checkbox">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">I agree to the Terms and Conditions</label>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <button class="login-btn" onclick="window.location.href='loginG.html'">
+      Already have an account? Login
+    </button>
+  </div>
+
+  <script>
+    const takenUsernames = ['admin', 'testuser', 'forexuser'];
+
+    const countries = [
+      { name: "Kenya", code: "+254" }, { name: "Uganda", code: "+256" },
+      { name: "Tanzania", code: "+255" }, { name: "Rwanda", code: "+250" },
+      { name: "Nigeria", code: "+234" }, { name: "South Africa", code: "+27" },
+      { name: "United States", code: "+1" }, { name: "United Kingdom", code: "+44" },
+      { name: "India", code: "+91" }, { name: "Canada", code: "+1" },
+      { name: "Germany", code: "+49" }, { name: "China", code: "+86" },
+      { name: "Brazil", code: "+55" }, { name: "Japan", code: "+81" }
+    ];
+
+    const countrySelect = document.getElementById("country");
+    countries.forEach(({ name, code }) => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = `${name} (${code})`;
+      countrySelect.appendChild(option);
+    });
+
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) {
+      document.getElementById("referrerInfo").style.display = "block";
+      document.getElementById("referrerName").textContent = ref;
+      document.getElementById("referrer").value = ref;
+    }
+
+    const isValidEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim().toLowerCase();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+
+      if (takenUsernames.includes(username)) {
+        alert("⚠️ Username is already taken. Please choose another one.");
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        alert("⚠️ Please enter a valid email. Example: user@example.com");
+        return;
+      }
+
+      if (password !== confirm) {
+        alert("❌ Passwords do not match!");
+        return;
+      }
+
+      alert("✅ Account created successfully!" + (ref ? `\nSponsored by: ${ref}` : ""));
+      
+      // Redirect to deposit page after registration
+      window.location.href = 'depositfx.html';
+    });
+  </script>
+</body>
+</html>
